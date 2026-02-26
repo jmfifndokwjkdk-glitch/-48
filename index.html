@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعتراف لحب عمري ❤️</title>
+
+<style>
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Cairo', Tahoma, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    direction:rtl;
+    overflow-x:hidden;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:30px 20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    width:90%;
+    max-width:400px;
+    margin:20px;
+}
+
+h1{
+    color:#ff4b5c;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.6;
+    color:#333;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff4b5c;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:10px;
+    touch-action: manipulation;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+#noBtn{
+    position:absolute;
+    left:10px;
+    top:50%;
+}
+
+.hidden{
+    display:none;
+}
+
+.countdown{
+    font-size:48px;
+    color:#ff1e3c;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4b5c;
+    font-size:30px;
+    animation:floatUp 6s linear infinite;
+    z-index:-1;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px){
+    .container{
+        padding:25px 15px;
+        width:90%;
+        margin:15px;
+    }
+    
+    h1{
+        font-size:24px;
+    }
+    
+    p{
+        font-size:16px;
+    }
+    
+    button{
+        padding:12px 24px;
+        font-size:16px;
+        margin:8px;
+    }
+    
+    .countdown{
+        font-size:40px;
+    }
+    
+    .heart{
+        font-size:20px;
+    }
+    
+    #noBtn{
+        left:5px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 360px){
+    h1{
+        font-size:20px;
+    }
+    
+    p{
+        font-size:14px;
+    }
+    
+    button{
+        padding:10px 20px;
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>يا ريماس 💖</h1>
+
+    <div id="startSection">
+        <button onclick="startLove()">اضغطي هنا ❤️</button>
+    </div>
+
+    <div id="countdown" class="countdown hidden">3</div>
+
+    <div id="loveMessage" class="hidden">
+        <p>
+            أنا بحبك جدًا… ووجودك في حياتي هيفرق معايه وي باذن الله  هنكمل معا بغض لي اخر يوم وي بحبك تاني ❤️
+        </p>
+
+        <p>بتحبيني؟</p>
+
+        <button onclick="yesLove()">آه ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">لأ 😜</button>
+
+        <br><br>
+
+        <audio id="music" loop>
+            <source src="rahma.mp3.mp3" type="audio/mpeg">
+        </audio>
+        
+        <div style="margin-top:15px;">
+            <span style="font-size:30px;"></span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function startLove(){
+    document.getElementById("startSection").classList.add("hidden");
+
+    let count = 3;
+    let countdown = document.getElementById("countdown");
+    countdown.classList.remove("hidden");
+    countdown.innerText = count;
+
+    let timer = setInterval(()=>{
+        count--;
+        countdown.innerText = count;
+
+        if(count === 0){
+            clearInterval(timer);
+            countdown.classList.add("hidden");
+            document.getElementById("loveMessage").classList.remove("hidden");
+
+            // تشغيل الموسيقى - يعمل على آيفون وأندرويد
+            let music = document.getElementById("music");
+            
+            // للآيفون
+            music.play().then(function(){
+                console.log("Playing on iPhone");
+            }).catch(function(e){
+                // لأندرويد - محاولة بطريقة مختلفة
+                music.load();
+                var playPromise = music.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        console.log("Playing on Android");
+                    }).catch(function(error) {
+                        console.log("Audio play failed:", error);
+                    });
+                }
+            });
+        }
+
+    },1000);
+}
+
+function moveButton(){
+    const btn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+    const containerRect = container.getBoundingClientRect();
+    
+    const randomTop = Math.random() * (containerRect.height - 50);
+    const randomLeft = Math.random() * (containerRect.width - 80);
+    
+    btn.style.top = randomTop + "px";
+    btn.style.left = randomLeft + "px";
+}
+
+function yesLove(){
+    alert("أنا كمان  يا قلبي تعالي انستا");
+    window.open("https://instagram.com/", "_blank");
+}
+
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
